@@ -1,0 +1,157 @@
+/* ============================================================
+   RiseWise — Brand Validation Webinar landing (Direction 1A)
+   Plain static CSS. Edit hex values / sizes freely.
+   Brand tokens sampled from the RiseWise design system.
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@400;700&display=swap");
+
+:root{
+  --lime:#B0F078;
+  --lime-soft:#CCFE83;
+  --lime-hover:#9AE55A;
+  --green:#02A44A;
+  --forest:#035036;
+  --black:#0A0A0A;
+  --bone:#FBF9F7;
+  --ash:#9A9A9A;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--black);
+  color:var(--bone);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+
+h1,h2{
+  font-family:'Anton',sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.005em;
+  line-height:.92;
+  margin:0;
+}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(20px,4vw,34px) 0}
+.topbar img{height:clamp(22px,3vw,30px);width:auto}
+.chip-invite{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(176,240,120,.4);color:var(--lime);
+  font-size:clamp(9px,1.4vw,12px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:7px 13px;border-radius:999px;white-space:nowrap;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+
+/* ---------- hero ---------- */
+.hero{display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,64px);padding:clamp(8px,2vw,24px) 0 clamp(48px,7vw,96px);align-items:flex-start}
+.hero-copy{flex:1 1 360px;min-width:300px}
+.eyebrow{font-family:'Caveat',cursive;color:var(--lime);font-size:clamp(20px,3vw,30px);transform:rotate(-2deg);margin-bottom:6px}
+.hero h1{font-size:clamp(40px,8vw,104px)}
+.hero h1 .lime{color:var(--lime)}
+.lead{font-size:clamp(15px,1.9vw,21px);line-height:1.5;color:#C9C9C9;max-width:30em;margin:clamp(20px,3vw,32px) 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(20px,3vw,32px)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:9px 15px;font-size:clamp(11px,1.5vw,14px);font-weight:600}
+
+/* ---------- offer card ---------- */
+.offer{flex:1 1 320px;min-width:290px;max-width:480px;background:var(--bone);color:var(--black);border-radius:18px;padding:clamp(24px,3.5vw,40px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.offer-kicker{font-size:clamp(10px,1.4vw,13px);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5A5A5A}
+.price-row{display:flex;align-items:flex-end;gap:12px;margin:14px 0 4px}
+.price{font-family:'Anton',sans-serif;font-size:clamp(46px,8vw,76px);line-height:.85}
+.price-old{font-size:clamp(15px,2.2vw,22px);color:var(--ash);text-decoration:line-through;font-weight:700;padding-bottom:6px}
+.offer-sub{font-size:clamp(11px,1.5vw,14px);color:#5A5A5A;font-weight:600;margin-bottom:18px}
+.stack{display:flex;flex-direction:column;border-top:1px solid rgba(10,10,10,.1)}
+.stack .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(10,10,10,.08);font-size:clamp(12px,1.7vw,15px)}
+.stack .row:last-child{border-bottom:none}
+.stack .row span:first-child{font-weight:600}
+.stack .row span:last-child{color:var(--ash);font-weight:700;white-space:nowrap}
+
+/* ---------- buttons ---------- */
+.btn-buy{
+  display:block;width:100%;text-align:center;text-decoration:none;cursor:pointer;border:none;
+  margin-top:20px;background:var(--lime);color:var(--black);
+  font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.02em;
+  font-size:clamp(18px,2.6vw,26px);padding:16px;border-radius:12px;
+  animation:pulse 2.6s infinite;transition:background .15s ease,transform .1s ease;
+}
+.btn-buy:hover{background:var(--lime-hover)}
+.btn-buy:active{transform:translateY(1px)}
+.secure{text-align:center;font-size:clamp(10px,1.4vw,12px);color:#5A5A5A;margin-top:10px}
+
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(176,240,120,.55)}50%{box-shadow:0 0 0 14px rgba(176,240,120,0)}}
+
+/* ---------- light section ---------- */
+.section{padding:clamp(40px,7vw,96px) 0}
+.section.light{background:var(--bone);color:var(--black)}
+.section h2{font-size:clamp(26px,4.5vw,52px)}
+.section h2 .green{color:var(--green)}
+
+/* ---------- learn grid ---------- */
+.grid{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);margin-top:clamp(24px,4vw,48px)}
+.learn-item{flex:1 1 240px;min-width:220px;display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:clamp(36px,4vw,46px);height:clamp(36px,4vw,46px);border-radius:50%;background:var(--black);color:var(--lime);font-family:'Anton',sans-serif;font-size:clamp(16px,2.2vw,22px);display:flex;align-items:center;justify-content:center}
+.learn-item p{font-size:clamp(13px,1.7vw,17px);line-height:1.45;margin:2px 0 0;font-weight:500;color:#2A2A2A}
+
+/* ---------- who-for ---------- */
+.script{font-family:'Caveat',cursive;color:var(--lime);font-size:clamp(18px,2.6vw,26px)}
+.cards{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);margin-top:clamp(20px,3vw,32px)}
+.card-for{flex:1 1 250px;min-width:230px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:clamp(20px,3vw,34px);background:rgba(255,255,255,.03)}
+.card-for .tick{color:var(--lime);font-size:clamp(20px,2.6vw,26px);line-height:1}
+.card-for p{font-size:clamp(13px,1.7vw,17px);line-height:1.45;margin:10px 0 0;color:#E3E3E3}
+
+/* ---------- proof placeholder ---------- */
+.proof{border:1px dashed rgba(255,255,255,.22);border-radius:14px;padding:clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);align-items:center;justify-content:space-between;margin-bottom:clamp(40px,7vw,80px)}
+.proof-quote{flex:1 1 240px;min-width:220px}
+.proof-quote h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(18px,2.6vw,30px);color:var(--lime);margin:0;line-height:1}
+.proof-quote p{font-size:clamp(12px,1.6vw,15px);color:var(--ash);margin:8px 0 0}
+.shots{flex:1 1 180px;min-width:160px;display:flex;gap:12px}
+.shot{flex:1;aspect-ratio:9/16;max-height:200px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#666;font-size:11px;text-align:center;padding:8px}
+
+/* ---------- FAQ ---------- */
+.faq{display:flex;flex-direction:column;gap:14px;margin-top:clamp(20px,3vw,32px)}
+.faq .q{border-bottom:1px solid rgba(10,10,10,.1);padding-bottom:14px}
+.faq .q h4{font-weight:700;font-size:clamp(14px,1.9vw,18px);display:flex;gap:10px;margin:0}
+.faq .q h4 .mark{color:var(--green)}
+.faq .q p{font-size:clamp(12px,1.7vw,16px);color:#5A5A5A;line-height:1.5;margin:6px 0 0;padding-left:24px}
+
+/* ---------- final CTA ---------- */
+.final{text-align:center;padding:clamp(48px,8vw,110px) 0}
+.final h2{font-size:clamp(28px,6vw,64px);margin-bottom:clamp(16px,2.5vw,28px)}
+.final p{color:#C9C9C9;font-size:clamp(13px,1.8vw,18px);max-width:26em;margin:0 auto clamp(28px,4vw,48px)}
+.btn-buy-lg{display:inline-block;text-decoration:none;cursor:pointer;border:none;background:var(--lime);color:var(--black);font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(20px,3vw,30px);padding:18px 40px;border-radius:14px;transition:background .15s ease,transform .1s ease}
+.btn-buy-lg:hover{background:var(--lime-hover)}
+.btn-buy-lg:active{transform:translateY(1px)}
+
+/* ---------- footer ---------- */
+.footer-strip{background:var(--forest);color:var(--lime-soft);text-align:center;padding:16px;font-size:clamp(10px,1.4vw,13px);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+/* ============================================================
+   CONFIRMATION PAGE (confirmed.html)
+   ============================================================ */
+.confirm{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(40px,8vw,90px) clamp(20px,5vw,64px)}
+.check{width:clamp(66px,11vw,92px);height:clamp(66px,11vw,92px);border-radius:50%;background:var(--lime);color:var(--black);display:flex;align-items:center;justify-content:center;font-size:clamp(36px,6vw,52px);margin:0 auto clamp(20px,3vw,32px);animation:pop .55s cubic-bezier(.2,.7,.2,1) both}
+.confirm .eyebrow{margin-bottom:0}
+.confirm h1{font-size:clamp(48px,11vw,120px);line-height:.9;margin:6px 0 clamp(24px,4vw,40px)}
+.ticket{background:var(--bone);color:var(--black);border-radius:18px;padding:clamp(26px,4vw,44px);width:100%;max-width:460px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ticket .label{font-size:clamp(10px,1.5vw,13px);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5A5A5A}
+.ticket .when{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(22px,4vw,34px);margin:8px 0 2px}
+.ticket .tz{font-size:clamp(12px,1.7vw,15px);color:#5A5A5A;margin-bottom:20px}
+.btn-zoom{display:block;text-decoration:none;background:var(--black);color:var(--lime);font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(17px,2.6vw,24px);padding:16px;border-radius:12px;animation:pulse-dark 2.6s infinite;transition:background .15s ease}
+.btn-zoom:hover{background:#1A1A1A}
+@keyframes pulse-dark{0%,100%{box-shadow:0 0 0 0 rgba(176,240,120,.5)}50%{box-shadow:0 0 0 14px rgba(176,240,120,0)}}
+.ticket-actions{display:flex;gap:10px;margin-top:12px}
+.btn-ghost{flex:1;text-decoration:none;text-align:center;border:1.5px solid var(--black);color:var(--black);font-weight:700;font-size:clamp(11px,1.6vw,14px);padding:11px;border-radius:10px;transition:background .15s ease}
+.btn-ghost:hover{background:rgba(10,10,10,.05)}
+.confirm .note{color:var(--ash);font-size:clamp(12px,1.7vw,15px);margin-top:clamp(20px,3vw,32px);max-width:24em}
+@keyframes pop{0%{opacity:0;transform:scale(.9)}60%{transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+.fade{animation:fade .5s both}
+.fade.d1{animation-delay:.15s}.fade.d2{animation-delay:.25s}.fade.d3{animation-delay:.35s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
