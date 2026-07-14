@@ -88,6 +88,18 @@ h1,h2{
 
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(176,240,120,.55)}50%{box-shadow:0 0 0 14px rgba(176,240,120,0)}}
 
+/* ---------- lead capture form ---------- */
+.seat-form{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.fld{
+  width:100%;font-family:'Inter',sans-serif;font-size:clamp(14px,1.8vw,16px);font-weight:500;
+  color:var(--black);background:#fff;border:1.5px solid rgba(10,10,10,.16);
+  border-radius:11px;padding:13px 15px;transition:border-color .15s ease,box-shadow .15s ease;
+}
+.fld::placeholder{color:#9A9A9A;font-weight:400}
+.fld:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(2,164,74,.14)}
+.seat-form .btn-buy{margin-top:6px}
+.btn-buy:disabled{opacity:.85;cursor:default;animation:none}
+
 /* ---------- light section ---------- */
 .section{padding:clamp(40px,7vw,96px) 0}
 .section.light{background:var(--bone);color:var(--black)}

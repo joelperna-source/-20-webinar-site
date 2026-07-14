@@ -47,10 +47,16 @@
         <div class="row"><span>Full replay access</span><span>$39</span></div>
       </div>
 
-      <!-- ╔══════════════════════════════════════════════════════════╗
-           ║  CHECKOUT: $20 FastPayDirect payment link in href below. ║
-           ╚══════════════════════════════════════════════════════════╝ -->
-      <a class="btn-buy" href="https://link.fastpaydirect.com/payment-link/6a441b8bd6425bc94684741c">Get my seat · $20 →</a>
+      <!-- ╔══════════════════════════════════════════════════════════════╗
+           ║  CAPTURE → GHL: fields post to the n8n webhook (tag + Outbound  ║
+           ║  Pipeline), then we forward to the $20 FastPayDirect checkout.  ║
+           ╚══════════════════════════════════════════════════════════════╝ -->
+      <form id="seat-form" class="seat-form">
+        <input class="fld" type="text"  name="firstName" placeholder="First name"    autocomplete="given-name" required>
+        <input class="fld" type="email" name="email"     placeholder="Email address"  autocomplete="email"      required>
+        <input class="fld" type="tel"   name="phone"     placeholder="Phone number"   autocomplete="tel"        required>
+        <button id="seat-btn" class="btn-buy" type="submit">Get my seat · $20 →</button>
+      </form>
       <div class="secure">🔒 Secure checkout · Zoom link sent the instant you pay</div>
     </div>
   </section>
@@ -137,13 +143,45 @@
   <div class="wrap">
     <h2>This invite<br>closes soon</h2>
     <p>You'd rather find out for $20 than waste thousands learning the hard way.</p>
-    <!-- Same FastPayDirect payment link as above -->
-    <a class="btn-buy-lg" href="https://link.fastpaydirect.com/payment-link/6a441b8bd6425bc94684741c">Get my seat · $20 →</a>
+    <!-- Scrolls back up to the capture form so every seat is captured before checkout -->
+    <a class="btn-buy-lg" href="#seat-form">Get my seat · $20 →</a>
   </div>
 </section>
 
 <!-- ================= FOOTER ================= -->
 <div class="footer-strip">Coaching days: Tue · Wed · Thur</div>
+
+<!-- ================= LEAD CAPTURE → CHECKOUT ================= -->
+<script>
+(function(){
+  var WEBHOOK  = 'https://joelp88.app.n8n.cloud/webhook/webinar-20-lead';
+  var CHECKOUT = 'https://link.fastpaydirect.com/payment-link/6a441b8bd6425bc94684741c';
+  var form = document.getElementById('seat-form');
+  if(!form) return;
+  var btn  = document.getElementById('seat-btn');
+  var sent = false;
+  function go(){
+    if(sent) return; sent = true;
+    var email = (form.email.value || '').trim();
+    window.location.href = CHECKOUT + (email ? ('?email=' + encodeURIComponent(email)) : '');
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Securing your seat…';
+    var data = new URLSearchParams({
+      firstName: (form.firstName.value || '').trim(),
+      email:     (form.email.value || '').trim(),
+      phone:     (form.phone.value || '').trim()
+    }).toString();
+    // Capture the lead, then always continue to checkout (safety timeout so a slow webhook never traps a buyer)
+    var timer = setTimeout(go, 1500);
+    fetch(WEBHOOK, { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:data })
+      .then(function(){ clearTimeout(timer); go(); })
+      .catch(function(){ clearTimeout(timer); go(); });
+  });
+})();
+</script>
 
 </body>
 </html>
